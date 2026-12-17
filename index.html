@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2342">
+  <meta name="description" content="Encontre seu próximo carro na Paraíso Veículos, em Capanema – Paraná. Compra, venda, troca e financiamento com atendimento próximo.">
+  <title>Paraíso Veículos | Seu próximo carro começa aqui</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0f2342;
+      --navy-deep: #09182e;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --ink: #17263b;
+      --muted: #667386;
+      --line: #dce3eb;
+      --soft: #f4f6f9;
+      --white: #ffffff;
+      --content-width: 1160px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: calc(100% - 2rem);
+      max-width: var(--content-width);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 5;
+      background: var(--white);
+      border-bottom: 1px solid #e7edf3;
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      min-width: 0;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+    }
+
+    .brand-name {
+      color: var(--navy);
+      font-size: 0.86rem;
+      font-weight: 850;
+      letter-spacing: 0.075em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      display: none;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1.1rem;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.035em;
+      line-height: 1.2;
+      text-align: center;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button svg {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+    }
+
+    .button-whatsapp {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .button-whatsapp:hover {
+      background: var(--green-dark);
+      box-shadow: 0 8px 20px rgb(21 128 61 / 22%);
+    }
+
+    .button-light {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .button-light:hover {
+      background: #eaf0f7;
+    }
+
+    .button-outline-light {
+      border-color: rgb(255 255 255 / 56%);
+      background: rgb(15 35 66 / 28%);
+      color: var(--white);
+    }
+
+    .button-outline-light:hover {
+      border-color: var(--white);
+      background: rgb(255 255 255 / 12%);
+    }
+
+    .button-small {
+      min-height: 44px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.74rem;
+    }
+
+    /* The hero image stays full-bleed while the text remains readable on small screens. */
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: max(720px, calc(100svh - 72px));
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy-deep);
+      color: var(--white);
+      isolation: isolate;
+    }
+
+    .hero-image {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+      animation: hero-drift 24s ease-in-out infinite alternate;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(180deg, rgb(7 18 34 / 42%) 0%, rgb(9 24 46 / 75%) 38%, rgb(9 24 46 / 97%) 100%);
+      content: "";
+    }
+
+    .hero-inner {
+      padding-block: 3.5rem 3rem;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+    }
+
+    .hero-brand,
+    .hero-slogan,
+    .hero-location,
+    .hero-title,
+    .hero-description,
+    .hero-actions {
+      animation: rise-in 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero-brand {
+      margin: 0;
+      color: var(--white);
+      font-size: clamp(1.85rem, 7.8vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      line-height: 1;
+      animation-delay: 40ms;
+    }
+
+    .hero-slogan {
+      margin: 0.55rem 0 0;
+      color: #d9e7f5;
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+      font-weight: 550;
+      animation-delay: 110ms;
+    }
+
+    .hero-location {
+      max-width: 37rem;
+      margin: 1.45rem 0 0;
+      color: #c5d3e2;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      line-height: 1.6;
+      animation-delay: 170ms;
+    }
+
+    .hero-title {
+      max-width: 680px;
+      margin: 1.15rem 0 0;
+      color: var(--white);
+      font-size: clamp(2.1rem, 8.4vw, 4.35rem);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      line-height: 0.99;
+      text-wrap: balance;
+      animation-delay: 240ms;
+    }
+
+    .hero-description {
+      max-width: 62ch;
+      margin: 1.15rem 0 0;
+      color: #e2eaf2;
+      font-size: 0.97rem;
+      line-height: 1.75;
+      animation-delay: 310ms;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+      max-width: 380px;
+      margin-top: 1.65rem;
+      animation-delay: 390ms;
+    }
+
+    .hero-actions .button {
+      width: 100%;
+    }
+
+    .section-space {
+      padding-block: 4.4rem;
+    }
+
+    .inventory-section {
+      background: var(--soft);
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 0.6rem;
+      color: var(--green-dark);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+      width: 25px;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      max-width: 58ch;
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    /* Listing cards are the primary interactive units of the inventory. */
+    .car-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e0e6ed;
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 3px 12px rgb(15 35 66 / 4%);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgb(15 35 66 / 10%);
+    }
+
+    .car-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #dce3eb;
+    }
+
+    .car-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.15rem;
+    }
+
+    .car-title {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.08rem;
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+
+    .car-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0.65rem 0 0;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #e8edf2;
+    }
+
+    .car-price-label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 650;
+    }
+
+    .car-price-value {
+      color: var(--navy);
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .vehicle-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 0.6rem;
+      margin: 0;
+      padding: 0.9rem 0 0;
+    }
+
+    .vehicle-specs div {
+      min-width: 0;
+    }
+
+    .vehicle-specs dt {
+      margin: 0;
+      color: #718096;
+      font-size: 0.67rem;
+      font-weight: 750;
+      letter-spacing: 0.07em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .vehicle-specs dd {
+      margin: 0.14rem 0 0;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .car-description {
+      min-height: 3.15rem;
+      margin: 1rem 0 1.1rem;
+      color: #536175;
+      font-size: 0.91rem;
+      line-height: 1.6;
+    }
+
+    .car-action {
+      width: 100%;
+      min-height: 52px;
+      margin-top: auto;
+      padding-inline: 0.7rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.025em;
+    }
+
+    .inventory-note {
+      max-width: 85ch;
+      margin: 1.35rem 0 0;
+      padding-left: 0.9rem;
+      border-left: 3px solid #aab7c7;
+      color: #667386;
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+
+    .benefits-section {
+      background: var(--white);
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      margin: 2rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .benefit-item {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0.8rem;
+      padding: 1.2rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefit-number {
+      padding-top: 0.15rem;
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+    }
+
+    .benefit-item h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 850;
+      letter-spacing: 0.015em;
+    }
+
+    .benefit-item p {
+      max-width: 48ch;
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Conversion sections use open full-width bands instead of extra cards. */
+    .conversion-band {
+      padding-block: 2.65rem;
+    }
+
+    .conversion-band--soft {
+      background: var(--soft);
+    }
+
+    .conversion-band--white {
+      background: var(--white);
+    }
+
+    .conversion-band--navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .conversion-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.35rem;
+      align-items: center;
+    }
+
+    .conversion-title {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.45rem, 5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    .conversion-band--navy .conversion-title {
+      color: var(--white);
+    }
+
+    .conversion-subtitle {
+      margin: 0.7rem 0 0;
+      color: var(--ink);
+      font-size: 1.03rem;
+      font-weight: 800;
+    }
+
+    .conversion-band--navy .conversion-subtitle {
+      color: #e8f0f8;
+    }
+
+    .conversion-copy {
+      max-width: 68ch;
+      margin: 0.3rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .conversion-band--navy .conversion-copy {
+      color: #cfdae7;
+    }
+
+    .conversion-button {
+      width: 100%;
+      max-width: 380px;
+      justify-self: start;
+    }
+
+    .visit-section {
+      padding-block: 4.5rem;
+      background: var(--navy-deep);
+      color: var(--white);
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .visit-section .section-kicker {
+      color: #75d798;
+    }
+
+    .visit-section .section-title {
+      color: var(--white);
+    }
+
+    .visit-brand {
+      margin: 1.5rem 0 0;
+      color: #eaf1f8;
+      font-size: 1rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+    }
+
+    .visit-tagline {
+      margin: 0.2rem 0 0;
+      color: #cad7e5;
+    }
+
+    .visit-address {
+      margin: 1.15rem 0 0;
+      color: #e4ebf3;
+      font-style: normal;
+      line-height: 1.8;
+    }
+
+    .visit-contact {
+      padding-top: 1.3rem;
+      border-top: 1px solid rgb(255 255 255 / 20%);
+    }
+
+    .contact-label {
+      margin: 0 0 0.7rem;
+      color: #cad7e5;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .contact-number {
+      display: block;
+      width: fit-content;
+      padding-block: 0.16rem;
+      color: var(--white);
+      font-size: clamp(1.2rem, 5vw, 1.75rem);
+      font-weight: 850;
+      letter-spacing: -0.025em;
+    }
+
+    .contact-number:hover {
+      color: #86efac;
+    }
+
+    .contact-note {
+      margin: 0.75rem 0 0;
+      color: #cad7e5;
+      font-size: 0.88rem;
+    }
+
+    .site-footer {
+      padding-block: 2rem;
+      background: #071326;
+      color: #d7e0e9;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      margin: 0;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-services,
+    .footer-location,
+    .footer-promise,
+    .footer-copyright {
+      margin: 0.35rem 0 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .footer-location {
+      color: #c7d2df;
+    }
+
+    .footer-promise {
+      color: var(--white);
+      font-weight: 650;
+    }
+
+    .footer-copyright {
+      color: #aebdce;
+      font-size: 0.78rem;
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes hero-drift {
+      from {
+        transform: scale(1.02) translate3d(0, 0, 0);
+      }
+      to {
+        transform: scale(1.08) translate3d(-0.7%, 0.3%, 0);
+      }
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        width: calc(100% - 3rem);
+      }
+
+      .hero-actions {
+        max-width: none;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .hero-actions .button {
+        width: auto;
+      }
+
+      .inventory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2rem;
+      }
+
+      .car-card-body {
+        padding: 1.25rem;
+      }
+
+      .conversion-button {
+        width: fit-content;
+      }
+
+      .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+      }
+    }
+
+    @media (min-width: 760px) {
+      .header-inner {
+        min-height: 82px;
+      }
+
+      .brand-mark {
+        width: 48px;
+        height: 48px;
+      }
+
+      .brand-name {
+        font-size: 0.93rem;
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(1rem, 2vw, 1.8rem);
+        margin-left: auto;
+      }
+
+      .site-nav a:not(.button) {
+        color: #41516a;
+        font-size: 0.87rem;
+        font-weight: 700;
+        transition: color 160ms ease;
+      }
+
+      .site-nav a:not(.button):hover {
+        color: var(--green-dark);
+      }
+
+      .hero {
+        min-height: min(850px, calc(100svh - 82px));
+      }
+
+      .hero::before {
+        background: linear-gradient(90deg, rgb(7 18 34 / 96%) 0%, rgb(9 24 46 / 86%) 42%, rgb(9 24 46 / 38%) 78%, rgb(9 24 46 / 30%) 100%);
+      }
+
+      .hero-image {
+        object-position: center 54%;
+      }
+
+      .hero-inner {
+        padding-block: 5rem;
+      }
+
+      .hero-location {
+        margin-top: 1.8rem;
+      }
+
+      .hero-title {
+        margin-top: 1.4rem;
+      }
+
+      .hero-description {
+        font-size: 1.02rem;
+      }
+
+      .section-space {
+        padding-block: 6rem;
+      }
+
+      .section-heading {
+        margin-bottom: 2.4rem;
+      }
+
+      .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 3rem;
+      }
+
+      .benefit-item {
+        min-height: 128px;
+        padding-block: 1.5rem;
+      }
+
+      .conversion-band {
+        padding-block: 3.2rem;
+      }
+
+      .conversion-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2.5rem;
+      }
+
+      .visit-section {
+        padding-block: 5.5rem;
+      }
+
+      .visit-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .visit-contact {
+        padding: 0 0 0 2.5rem;
+        border-top: 0;
+        border-left: 1px solid rgb(255 255 255 / 20%);
+      }
+
+      .footer-inner {
+        grid-template-columns: 1.3fr 0.7fr 1fr;
+        align-items: start;
+      }
+
+      .footer-last {
+        grid-column: 3;
+        grid-row: 1;
+      }
+    }
+
+    @media (min-width: 1040px) {
+      .inventory-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.35rem;
+      }
+
+      .car-card-body {
+        padding: 1.35rem;
+      }
+
+      .visit-grid {
+        gap: 6rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#inicio" aria-label="Paraíso Veículos, início">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#15803d" stroke="#0f2342" stroke-width="2" />
+          <circle cx="32" cy="32" r="25.5" fill="none" stroke="#ffffff" stroke-width="2.5" />
+          <path d="M9.5 39.5h5l4.1-8.1a4.8 4.8 0 0 1 4.3-2.7h17.6c1.7 0 3.2.6 4.4 1.8l6.7 6.5 3.2.9c1.9.5 3.2 2.2 3.2 4.1v2.3h-3.7" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" />
+          <path d="M14.8 44.3H19m26.2 0h4.2M20.4 29l2.9-6a3.1 3.1 0 0 1 2.8-1.8h10.7c1.1 0 2.1.4 2.9 1.2l6.6 6.6" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" />
+          <circle cx="23.2" cy="43.7" r="3.4" fill="#15803d" stroke="#ffffff" stroke-width="2.3" />
+          <circle cx="45.2" cy="43.7" r="3.4" fill="#15803d" stroke="#ffffff" stroke-width="2.3" />
+        </svg>
+        <span class="brand-name">PARAÍSO VEÍCULOS</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#estoque">Estoque</a>
+        <a href="#por-que-escolher">Por que escolher</a>
+        <a href="#contato">Visite-nos</a>
+        <a class="button button-whatsapp button-small" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20com%20um%20vendedor%20da%20Para%C3%ADso%20Ve%C3%ADculos." target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+          Fale conosco
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <img class="hero-image" src="https://images.pexels.com/photos/5063634/pexels-photo-5063634.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1600&amp;w=2400" alt="" fetchpriority="high" aria-hidden="true">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-brand">PARAÍSO VEÍCULOS</p>
+          <p class="hero-slogan">Seu próximo carro começa aqui.</p>
+          <p class="hero-location">Capanema – Paraná | Compra • Venda • Troca • Financiamento</p>
+          <h1 class="hero-title" id="hero-title">SEU CARRO DOS SONHOS ESTÁ AQUI!</h1>
+          <p class="hero-description">Encontre o veículo ideal para você e sua família na Paraíso Veículos. Trabalhamos com opções selecionadas de carros seminovos e usados, oferecendo atendimento próximo, transparência e condições especiais para você sair de carro novo. Na Paraíso Veículos, seu próximo negócio começa com confiança.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#estoque">
+              VER ESTOQUE DISPONÍVEL
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            </a>
+            <a class="button button-whatsapp" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20com%20um%20vendedor%20da%20Para%C3%ADso%20Ve%C3%ADculos." target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+              FALE COM UM VENDEDOR
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inventory-section section-space" id="estoque" aria-labelledby="inventory-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="section-kicker">ESTOQUE EM DESTAQUE</p>
+          <h2 class="section-title" id="inventory-title">ENCONTRE SEU PRÓXIMO CARRO</h2>
+          <p class="section-lead">Uma seleção de veículos para diferentes estilos e necessidades.</p>
+        </header>
+
+        <div class="inventory-grid">
+          <article class="car-card">
+            <img class="car-photo" src="https://images.pexels.com/photos/27138903/pexels-photo-27138903.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=650&amp;w=1000" alt="Imagem ilustrativa de um veículo seminovo" loading="lazy" decoding="async">
+            <div class="car-card-body">
+              <h3 class="car-title">CHEVROLET ONIX LT 1.0</h3>
+              <p class="car-price"><span class="car-price-label">Preço demonstrativo:</span><strong class="car-price-value">R$ 62.900</strong></p>
+              <dl class="vehicle-specs">
+                <div><dt>Ano</dt><dd>2022</dd></div>
+                <div><dt>Quilometragem</dt><dd>48.000 km</dd></div>
+                <div><dt>Câmbio</dt><dd>Manual</dd></div>
+                <div><dt>Combustível</dt><dd>Flex</dd></div>
+              </dl>
+              <p class="car-description">Econômico, moderno e ideal para o dia a dia.</p>
+              <a class="button button-whatsapp car-action" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20CHEVROLET%20ONIX%20LT%201.0.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Consultar Chevrolet Onix LT 1.0 pelo WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+                QUERO CONSULTAR ESSE VEÍCULO
+              </a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img class="car-photo" src="https://images.pexels.com/photos/17209676/pexels-photo-17209676.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=650&amp;w=1000" alt="Imagem ilustrativa de um veículo seminovo" loading="lazy" decoding="async">
+            <div class="car-card-body">
+              <h3 class="car-title">VOLKSWAGEN GOL 1.0</h3>
+              <p class="car-price"><span class="car-price-label">Preço demonstrativo:</span><strong class="car-price-value">R$ 49.900</strong></p>
+              <dl class="vehicle-specs">
+                <div><dt>Ano</dt><dd>2020</dd></div>
+                <div><dt>Quilometragem</dt><dd>65.000 km</dd></div>
+                <div><dt>Câmbio</dt><dd>Manual</dd></div>
+                <div><dt>Combustível</dt><dd>Flex</dd></div>
+              </dl>
+              <p class="car-description">Um clássico para quem procura economia e praticidade.</p>
+              <a class="button button-whatsapp car-action" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20VOLKSWAGEN%20GOL%201.0.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Consultar Volkswagen Gol 1.0 pelo WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+                QUERO CONSULTAR ESSE VEÍCULO
+              </a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img class="car-photo" src="https://images.pexels.com/photos/27138982/pexels-photo-27138982.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=650&amp;w=1000" alt="Imagem ilustrativa de um veículo seminovo" loading="lazy" decoding="async">
+            <div class="car-card-body">
+              <h3 class="car-title">HYUNDAI HB20 COMFORT 1.0</h3>
+              <p class="car-price"><span class="car-price-label">Preço demonstrativo:</span><strong class="car-price-value">R$ 57.900</strong></p>
+              <dl class="vehicle-specs">
+                <div><dt>Ano</dt><dd>2021</dd></div>
+                <div><dt>Quilometragem</dt><dd>55.000 km</dd></div>
+                <div><dt>Câmbio</dt><dd>Manual</dd></div>
+                <div><dt>Combustível</dt><dd>Flex</dd></div>
+              </dl>
+              <p class="car-description">Conforto, design e excelente dirigibilidade.</p>
+              <a class="button button-whatsapp car-action" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20HYUNDAI%20HB20%20COMFORT%201.0.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Consultar Hyundai HB20 Comfort 1.0 pelo WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+                QUERO CONSULTAR ESSE VEÍCULO
+              </a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img class="car-photo" src="https://images.pexels.com/photos/10638645/pexels-photo-10638645.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=650&amp;w=1000" alt="Imagem ilustrativa de um veículo seminovo" loading="lazy" decoding="async">
+            <div class="car-card-body">
+              <h3 class="car-title">CHEVROLET TRACKER LT 1.0 TURBO</h3>
+              <p class="car-price"><span class="car-price-label">Preço demonstrativo:</span><strong class="car-price-value">R$ 99.900</strong></p>
+              <dl class="vehicle-specs">
+                <div><dt>Ano</dt><dd>2022</dd></div>
+                <div><dt>Quilometragem</dt><dd>42.000 km</dd></div>
+                <div><dt>Câmbio</dt><dd>Automático</dd></div>
+                <div><dt>Combustível</dt><dd>Flex</dd></div>
+              </dl>
+              <p class="car-description">Espaço, tecnologia e conforto para toda a família.</p>
+              <a class="button button-whatsapp car-action" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20CHEVROLET%20TRACKER%20LT%201.0%20TURBO.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Consultar Chevrolet Tracker LT 1.0 Turbo pelo WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+                QUERO CONSULTAR ESSE VEÍCULO
+              </a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img class="car-photo" src="https://images.pexels.com/photos/9739260/pexels-photo-9739260.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=650&amp;w=1000" alt="Imagem ilustrativa de um veículo seminovo" loading="lazy" decoding="async">
+            <div class="car-card-body">
+              <h3 class="car-title">FIAT ARGO DRIVE 1.0</h3>
+              <p class="car-price"><span class="car-price-label">Preço demonstrativo:</span><strong class="car-price-value">R$ 64.900</strong></p>
+              <dl class="vehicle-specs">
+                <div><dt>Ano</dt><dd>2023</dd></div>
+                <div><dt>Quilometragem</dt><dd>35.000 km</dd></div>
+                <div><dt>Câmbio</dt><dd>Manual</dd></div>
+                <div><dt>Combustível</dt><dd>Flex</dd></div>
+              </dl>
+              <p class="car-description">Design moderno e excelente opção para a rotina.</p>
+              <a class="button button-whatsapp car-action" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20FIAT%20ARGO%20DRIVE%201.0.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Consultar Fiat Argo Drive 1.0 pelo WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+                QUERO CONSULTAR ESSE VEÍCULO
+              </a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img class="car-photo" src="https://images.pexels.com/photos/29566905/pexels-photo-29566905.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=650&amp;w=1000" alt="Imagem ilustrativa de um veículo seminovo" loading="lazy" decoding="async">
+            <div class="car-card-body">
+              <h3 class="car-title">TOYOTA COROLLA XEI 2.0</h3>
+              <p class="car-price"><span class="car-price-label">Preço demonstrativo:</span><strong class="car-price-value">R$ 112.900</strong></p>
+              <dl class="vehicle-specs">
+                <div><dt>Ano</dt><dd>2020</dd></div>
+                <div><dt>Quilometragem</dt><dd>70.000 km</dd></div>
+                <div><dt>Câmbio</dt><dd>Automático</dd></div>
+                <div><dt>Combustível</dt><dd>Flex</dd></div>
+              </dl>
+              <p class="car-description">Elegância, conforto e tradição em um só veículo.</p>
+              <a class="button button-whatsapp car-action" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20TOYOTA%20COROLLA%20XEI%202.0.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Consultar Toyota Corolla XEi 2.0 pelo WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+                QUERO CONSULTAR ESSE VEÍCULO
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="inventory-note">Os veículos, quilometragens e preços apresentados são exemplos ilustrativos para a demonstração do site, não representam estoque confirmado da loja.</p>
+      </div>
+    </section>
+
+    <section class="benefits-section section-space" id="por-que-escolher" aria-labelledby="benefits-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="section-kicker">NEGOCIE COM CONFIANÇA</p>
+          <h2 class="section-title" id="benefits-title">POR QUE ESCOLHER A PARAÍSO VEÍCULOS?</h2>
+          <p class="section-lead">Muito mais do que encontrar um carro, queremos proporcionar uma boa experiência na hora de comprar.</p>
+        </header>
+        <ul class="benefit-grid">
+          <li class="benefit-item">
+            <span class="benefit-number" aria-hidden="true">01</span>
+            <div>
+              <h3>COMPRA E VENDA</h3>
+              <p>Negocie seu próximo veículo com atendimento personalizado.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-number" aria-hidden="true">02</span>
+            <div>
+              <h3>ACEITAMOS TROCAS</h3>
+              <p>Tem um carro na garagem? Consulte nossas condições para utilizá-lo na negociação.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-number" aria-hidden="true">03</span>
+            <div>
+              <h3>FINANCIAMENTO</h3>
+              <p>Consulte opções de financiamento e condições de pagamento, sujeitas à aprovação e às regras da instituição financeira.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-number" aria-hidden="true">04</span>
+            <div>
+              <h3>NEGOCIAÇÃO FACILITADA</h3>
+              <p>Converse com nossa equipe e encontre uma possibilidade que combine com você.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="conversion-band conversion-band--soft" aria-labelledby="trade-title">
+      <div class="container conversion-inner">
+        <div>
+          <h2 class="conversion-title" id="trade-title">SEU CARRO VALE UMA NOVA CONQUISTA!</h2>
+          <p class="conversion-subtitle">Quer trocar de veículo?</p>
+          <p class="conversion-copy">Na Paraíso Veículos, seu usado pode fazer parte do pagamento do próximo carro. Traga seu veículo para avaliação e converse com nossa equipe.</p>
+        </div>
+        <a class="button button-whatsapp conversion-button" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Gostaria%20de%20avaliar%20meu%20carro%20para%20uma%20troca%20na%20Para%C3%ADso%20Ve%C3%ADculos." target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+          QUERO AVALIAR MEU CARRO
+        </a>
+      </div>
+    </section>
+
+    <section class="conversion-band conversion-band--white" aria-labelledby="finance-title">
+      <div class="container conversion-inner">
+        <div>
+          <h2 class="conversion-title" id="finance-title">FINANCIE SEU PRÓXIMO VEÍCULO</h2>
+          <p class="conversion-subtitle">Encontrou o carro que procura?</p>
+          <p class="conversion-copy">Consulte nossas possibilidades de financiamento e descubra as condições disponíveis para realizar sua compra. Também consulte as opções de pagamento no cartão, conforme disponibilidade e condições da negociação.</p>
+        </div>
+        <a class="button button-whatsapp conversion-button" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20financiamento%20e%20op%C3%A7%C3%B5es%20de%20pagamento%20para%20meu%20pr%C3%B3ximo%20ve%C3%ADculo." target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+          SIMULAR MINHA COMPRA
+        </a>
+      </div>
+    </section>
+
+    <section class="conversion-band conversion-band--navy" aria-labelledby="search-title">
+      <div class="container conversion-inner">
+        <div>
+          <h2 class="conversion-title" id="search-title">NÃO ENCONTROU O CARRO QUE PROCURA?</h2>
+          <p class="conversion-copy">Nossa equipe pode ajudar você a encontrar uma opção que combine com seu orçamento e suas necessidades. Informe qual modelo procura, sua faixa de preço e como pretende realizar o pagamento. Vamos conversar!</p>
+        </div>
+        <a class="button button-whatsapp conversion-button" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Estou%20procurando%20um%20ve%C3%ADculo.%20Posso%20informar%20o%20modelo%2C%20a%20faixa%20de%20pre%C3%A7o%20e%20a%20forma%20de%20pagamento%3F" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.4 9.4 0 0 0-8 14.3L2.7 21l4.5-1.2A9.5 9.5 0 1 0 12 2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.5-.7-.5h-.5Z" fill="currentColor"/></svg>
+          PROCURAR MEU PRÓXIMO CARRO
+        </a>
+      </div>
+    </section>
+
+    <section class="visit-section" id="contato" aria-labelledby="visit-title">
+      <div class="container visit-grid">
+        <div>
+          <p class="section-kicker">PARAÍSO VEÍCULOS</p>
+          <h2 class="section-title" id="visit-title">VENHA NOS VISITAR!</h2>
+          <p class="visit-brand">PARAÍSO VEÍCULOS</p>
+          <p class="visit-tagline">Seu carro dos sonhos está aqui.</p>
+          <address class="visit-address">
+            Avenida Independência, 1327 – Centro<br>
+            Capanema – Paraná<br>
+            CEP: 85760-000
+          </address>
+        </div>
+        <div class="visit-contact">
+          <p class="contact-label">Telefone e WhatsApp:</p>
+          <a class="contact-number" href="https://wa.me/5545998184955?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Para%C3%ADso%20Ve%C3%ADculos." target="_blank" rel="noopener noreferrer">(45) 99818-4955</a>
+          <a class="contact-number" href="https://wa.me/5546999724036?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Para%C3%ADso%20Ve%C3%ADculos." target="_blank" rel="noopener noreferrer">(46) 99972-4036</a>
+          <p class="contact-note">Atendimento comercial pelo WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">PARAÍSO VEÍCULOS</p>
+        <p class="footer-services">Compra • Venda • Troca • Financiamento</p>
+      </div>
+      <p class="footer-location">Capanema – PR</p>
+      <div class="footer-last">
+        <p class="footer-promise">Seu próximo carro está mais perto do que você imagina.</p>
+        <p class="footer-copyright">© Paraíso Veículos – Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
